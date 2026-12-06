@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BeLya Metafizik — Manevi Destek</title>
+<style>
+:root{--koyu:#0f3d3e;--koyu2:#164f50;--krem:#f7f2e8;--kart:#fffdf8;--altin:#b8893b;--yazi:#22302f;--gri:#6b7472;--cizgi:#e4dccb;--kirmizi:#a33a2c;--yesil:#2f7a4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--krem);color:var(--yazi);line-height:1.55}
+a{color:var(--koyu2)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--koyu);line-height:1.25}
+.demo{background:#3b2f14;color:#f3d9a4;text-align:center;font-size:13px;padding:6px 10px}
+header{background:var(--koyu);color:#fff}
+.ust{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.5px}
+.logo span{color:var(--altin)}
+nav{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav a{color:#dfe9e6;text-decoration:none;font-size:15px}
+nav a:hover,nav a.aktif{color:#fff;border-bottom:2px solid var(--altin)}
+.dil{font-size:13px;color:#b9cbc7}
+.dil b{color:#fff}
+main{max-width:1100px;margin:auto;padding:24px 20px 60px}
+.hero{background:linear-gradient(135deg,var(--koyu),var(--koyu2));color:#fff;border-radius:14px;padding:38px 34px;margin-bottom:28px}
+.hero h1{color:#fff;margin:0 0 10px;font-size:32px}
+.hero p{margin:0 0 6px;color:#dbe8e4;max-width:720px}
+.hero .bes{font-family:Georgia,serif;color:var(--altin);font-size:18px;margin-bottom:14px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:18px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.kutu:hover{border-color:var(--altin);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,61,62,.08)}
+.kutu .ik{font-size:28px}
+.kutu h3{margin:0;font-size:18px}
+.kutu p{margin:0;color:var(--gri);font-size:14px;flex:1}
+.kutu .alt{font-size:13px;color:var(--koyu2);display:flex;justify-content:space-between}
+.bolum{margin-top:34px}
+.adimlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:a}
+.adim{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px}
+.adim:before{counter-increment:a;content:counter(a);display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--altin);color:#fff;text-align:center;line-height:28px;font-weight:600;margin-bottom:8px}
+.adim h4{margin:0 0 4px;color:var(--koyu)}
+.adim p{margin:0;font-size:14px;color:var(--gri)}
+.uyari{background:#fff6e6;border-left:4px solid var(--altin);padding:12px 16px;border-radius:6px;font-size:14px;margin:16px 0}
+.acil{background:#fdecea;border-left:4px solid var(--kirmizi);padding:12px 16px;border-radius:6px;font-size:14px;margin:10px 0}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:22px;margin-bottom:18px}
+form .satir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){form .satir{grid-template-columns:1fr}.hero{padding:26px 20px}.hero h1{font-size:25px}}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=date],input[type=email],select,textarea{width:100%;padding:10px 12px;border:1px solid #cfc6b3;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:90px}
+.onay{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:8px 0}
+.onay input{margin-top:4px}
+.radyo{display:flex;gap:18px;font-weight:400}
+.radyo label{font-weight:400;display:flex;gap:6px;margin:0}
+.btn{display:inline-block;background:var(--koyu);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--koyu2)}
+.btn.altin{background:var(--altin)}
+.btn.ince{background:#fff;color:var(--koyu);border:1px solid var(--koyu)}
+.btn.yesil{background:var(--yesil)}
+.btn.kirmizi{background:var(--kirmizi)}
+.btn.kucuk{padding:6px 12px;font-size:13px}
+.hata{color:var(--kirmizi);font-size:14px;margin-top:8px}
+.etiket{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:#e9efe9;color:var(--koyu)}
+.etiket.odeme{background:#f1eee6;color:#7a6a3c}.etiket.yeni{background:#e3eefc;color:#1f4f8a}.etiket.incelendi{background:#fff1d6;color:#8a5a00}.etiket.okundu{background:#efe6fb;color:#5a2f8a}.etiket.kapandi{background:#e2f3e8;color:var(--yesil)}.etiket.devam{background:#fdecea;color:var(--kirmizi)}.etiket.oncelik{background:var(--kirmizi);color:#fff}
+.zaman{border-left:3px solid var(--cizgi);margin:10px 0 0 8px;padding-left:18px}
+.zaman div{position:relative;margin-bottom:12px;font-size:14px}
+.zaman div:before{content:"";position:absolute;left:-25px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--altin)}
+.zaman small{color:var(--gri);display:block}
+.iki{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+@media(max-width:850px){.iki{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{color:var(--gri);font-weight:600;font-size:13px}
+tr.sec td{background:#f3ecdc}
+tr{cursor:pointer}
+.tg{background:#e8eef3;border-radius:12px;padding:12px;max-height:520px;overflow:auto}
+.tg .m{background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:13px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.tg .m small{color:var(--gri);display:block;margin-top:4px}
+.rakam{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.rakam div{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px;text-align:center}
+.rakam b{display:block;font-size:30px;font-family:Georgia,serif;color:var(--koyu)}
+.rakam span{font-size:13px;color:var(--gri)}
+.soz{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px;font-family:Georgia,serif;font-size:17px;color:var(--koyu)}
+.soz small{display:block;font-family:"Segoe UI",sans-serif;font-size:12px;color:var(--gri);margin-top:6px}
+.video{display:block;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--yazi)}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#ccc}
+.video div{padding:10px 14px;font-size:14px}
+details{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;color:var(--koyu)}
+details p{margin:8px 0 0;font-size:14.5px}
+.ilke{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ilke div{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px}
+.ilke h4{margin:0 0 6px;color:var(--koyu)}
+.ilke p{margin:0;font-size:14px;color:var(--gri)}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
+.gd{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column}
+.gd img{width:100%;height:260px;object-fit:cover;object-position:top;display:block;background:#ddd}
+.gd div{padding:10px 12px;font-size:13.5px;font-family:Georgia,serif;color:var(--koyu)}
+.gd span{display:block;font-family:"Segoe UI",sans-serif;font-size:11.5px;color:var(--altin);font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px}
+.filtre{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.filtre button{border:1px solid var(--cizgi);background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.filtre button.aktif{background:var(--koyu);color:#fff;border-color:var(--koyu)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-height:92vh;max-width:92vw;border-radius:8px}
+footer{background:var(--koyu);color:#b9cbc7;font-size:13px;padding:22px;text-align:center}
+.bos{color:var(--gri);font-style:italic}
+.ozet{background:#f3ecdc;border-radius:8px;padding:12px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo">DENEME SÜRÜMÜ · Ödeme ve bildirimler gerçek değildir, veriler yalnız bu tarayıcıda tutulur.</div>
+<header><div class="ust">
+  <a class="logo" href="#/">BeLya <span>Metafizik</span></a>
+  <nav id="nav">
+    <a href="#/">Ana Sayfa</a>
+    <a href="#/guven">Neden Biz / Güven</a>
+    <a href="#/takip">Başvuru Takibi</a>
+    <a href="#/panel">Hoca Paneli</a>
+  </nav>
+  <div class="dil"><b>TR</b> · DE · EN <small>(yakında)</small></div>
+</div></header>
+<main id="app"></main>
+<div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<footer>BeLya Metafizik · Yurt dışında yaşayan Müslümanlara manevi destek · Hizmetimiz dua ve rukyedir, tıbbi tedavinin yerine geçmez.</footer>
+
+<script>
+const KATEGORILER=[
+ {id:"uyku",ik:"🌙",ad:"Uyku, kâbus ve korkular",ac:"Uyuyamama, sık kâbus, geceleri korku ve ürperti.",hoca:"Hafi Hoca"},
+ {id:"daralma",ik:"💭",ad:"İç sıkıntısı ve daralma",ac:"Sebepsiz daralma, göğüste sıkışma hissi, bunalma.",hoca:"Yusuf Hoca"},
+ {id:"aile",ik:"🏠",ad:"Aile ve evlilik huzuru",ac:"Evde bitmeyen kavga, eşler arasında soğukluk ve uzaklaşma.",hoca:"Hafi Hoca"},
+ {id:"cocuk",ik:"🧸",ad:"Çocuklarda korku ve huzursuzluk",ac:"Yalnız yatamama, gece uyanma, sebepsiz sinir.",hoca:"Yusuf Hoca"},
+ {id:"kismet",ik:"🗝️",ad:"Kısmet, iş ve rızık",ac:"Kısmetin kapanması, işlerin sürekli ters gitmesi.",hoca:"Hafi Hoca"},
+ {id:"nazar",ik:"☁️",ad:"Nazar ve ağırlık hissi",ac:"Üzerinde ağırlık, isteksizlik, nazar şüphesi.",hoca:"Yusuf Hoca"},
+ {id:"vesvese",ik:"📿",ad:"Vesvese ve ibadetten soğuma",ac:"Namaza, Kur'ân'a karşı isteksizlik, yoğun vesvese.",hoca:"Hafi Hoca"},
+ {id:"yakin",ik:"🤲",ad:"Yakınım için okuma",ac:"Eşiniz, çocuğunuz, anne babanız için başvuru.",hoca:"Yusuf Hoca"}
+];
+const GERI_DONUS=[{"img": "geri-donusler/01.jpg", "konu": "Aile ve evlilik", "soz": "Bir sürü hocaya gittik, hiçbiri derman olmadı; sizde bulduk çareyi."}, {"img": "geri-donusler/02.jpg", "konu": "Kısmet ve evlilik", "soz": "Şükürler olsun ki biz nişan yaptık. Annesinin de tavırları olumlu yönde değişti."}, {"img": "geri-donusler/03.jpg", "konu": "İç sıkıntısı", "soz": "Allah'ın izni ile 1 haftadır çok rahatladım. 1 haftadır yeniden doğmuş gibiyim."}, {"img": "geri-donusler/04.jpg", "konu": "Ağırlık hissi", "soz": "Gerçekten ağırlığın kalktığını hissediyorum. Şu an iyiyim elhamdülillah."}, {"img": "geri-donusler/05.jpg", "konu": "İç sıkıntısı", "soz": "Ruhani olarak daha ferah ve hoşnut olduğumu açıkça hissediyorum. Elhamdülillah."}, {"img": "geri-donusler/06.jpg", "konu": "İç sıkıntısı", "soz": "İçimdeki o huzursuzluk sanki yok gibi; daha sakin ve daha anlayışlı bir ruh halindeyim."}, {"img": "geri-donusler/07.jpg", "konu": "Yakını için", "soz": "Bizimkiler çok memnun kaldılar, faydasını gördüler."}, {"img": "geri-donusler/08.jpg", "konu": "Genel", "soz": "Yazdığım günle bugün arasında iki farklı hayatım varmış gibi."}, {"img": "geri-donusler/09.jpg", "konu": "Aile ve evlilik", "soz": "Eşimle aramız düzeldi, Allah razı olsun sizlerden."}, {"img": "geri-donusler/10.jpg", "konu": "Yakını için", "soz": "Ben de rahatladım Rabbim'in izniyle, sizin de vesilenizle babam da rahatlamış."}, {"img": "geri-donusler/11.jpg", "konu": "Aile ve evlilik", "soz": "Yuvamın yıkılmasına ramak kalmıştı; eşim eski neşesine, çalışma azmine geri döndü."}, {"img": "geri-donusler/12.jpg", "konu": "Uyku", "soz": "Biz eşimle bu 1 hafta daha rahat uyuyorduk, içimdeki sıkıntılar gitti."}, {"img": "geri-donusler/13.jpg", "konu": "Kısmet ve evlilik", "soz": "Şuan iyiyim çok şükür. Rabbim evlilik nasip etti."}, {"img": "geri-donusler/14.jpg", "konu": "Aile ve evlilik", "soz": "Kardeşimle eşinin arası şu an çok daha iyi, bu süreçte hiç tartışmaları olmadı."}, {"img": "geri-donusler/15.jpg", "konu": "Genel", "soz": "Dünden beri daha iyiyim eskisine göre. Numaranızı isteyen herkese vereceğim, hep anlatacağım."}, {"img": "geri-donusler/16.jpg", "konu": "Çocuk", "soz": "Kızım için yaptığınız bakım temizleme için faydasını gördük, Allah razı olsun."}];
+const HOCALAR=["Hafi Hoca","Yusuf Hoca"];
+const UCRET="49 €";
+const ULKELER={
+ "Almanya":"TelefonSeelsorge: 0800 111 0 111 veya 0800 111 0 222 (ücretsiz, 7/24)",
+ "Hollanda":"113 Zelfmoordpreventie: 113 veya 0800-0113 (ücretsiz)",
+ "Avusturya":"Telefonseelsorge: 142",
+ "Fransa":"3114 (ulusal intiharı önleme hattı)",
+ "Belçika":"Zelfmoordlijn: 1813 · Centre de Prévention du Suicide: 0800 32 123",
+ "İsviçre":"Die Dargebotene Hand: 143",
+ "İngiltere":"Samaritans: 116 123",
+ "Diğer":"Bulunduğunuz ülkenin acil numarası (Avrupa'da 112)"
+};
+const DURUM={odeme:"Ödeme bekleniyor",yeni:"Hocaya iletildi",incelendi:"Okuma sürüyor",okundu:"Geri bildiriminiz bekleniyor",kapandi:"Sonuç alındı",devam:"Şikâyet devam ediyor"};
+const SONUC={rahat:"Rahatladım",kismen:"Kısmen rahatladım",devam:"Şikâyetim devam ediyor"};
+const K="belya_demo_v1";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const simdi=()=>new Date().toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+function db(){try{return JSON.parse(localStorage.getItem(K))||{istekler:[],bildirimler:[]}}catch(e){return{istekler:[],bildirimler:[]}}}
+function kaydet(d){localStorage.setItem(K,JSON.stringify(d))}
+function kat(id){return KATEGORILER.find(k=>k.id===id)}
+function bul(d,kod){return d.istekler.find(x=>x.kod===kod)}
+function olay(r,m){r.olaylar.push({t:simdi(),m})}
+function bildir(d,kime,metin){d.bildirimler.unshift({kime,t:simdi(),metin})}
+function yeniKod(){return "BLY-"+Math.floor(1000+Math.random()*9000)}
+
+function git(h){location.hash=h}
+window.addEventListener("hashchange",ciz);
+window.addEventListener("load",ciz);
+
+function ciz(){
+  const h=location.hash.slice(1)||"/";
+  const p=h.split("/").filter(Boolean);
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("aktif",a.getAttribute("href")==="#/"+(p[0]||"")));
+  window.scrollTo(0,0);
+  if(!p.length) return anaSayfa();
+  if(p[0]==="basvuru") return basvuru(p[1]);
+  if(p[0]==="odeme") return odeme(p[1]);
+  if(p[0]==="takip") return takip(p[1]);
+  if(p[0]==="guven") return guven();
+  if(p[0]==="panel") return panel(p[1]);
+  anaSayfa();
+}
+
+/* ---------- ANA SAYFA ---------- */
+function anaSayfa(){
+  $("#app").innerHTML=`
+  <section class="hero">
+    <div class="bes">Bismillâhirrahmânirrahîm</div>
+    <h1>Ruhani sıkıntılarınız için uzaktan manevi destek</h1>
+    <p>Avrupa'da yaşayan kardeşlerimiz için. Sıkıntınızı seçin, bilgilerinizi bırakın. Okumayı hocamız yapar, siz yalnız size verilen su programına uyarsınız.</p>
+    <p style="margin-top:12px"><a class="btn altin" href="#/guven">Bizi tanıyın</a></p>
+  </section>
+  <h2>Hangi konuda destek istiyorsunuz?</h2>
+  <div class="izgara">${KATEGORILER.map(k=>`
+    <div class="kutu" onclick="git('#/basvuru/${k.id}')">
+      <div class="ik">${k.ik}</div><h3>${k.ad}</h3><p>${k.ac}</p>
+      <div class="alt"><span>${k.hoca}</span><b>Başvur →</b></div>
+    </div>`).join("")}</div>
+  <div class="uyari">Hizmetimiz dua ve rukyedir. Tıbbi tedavinin yerine geçmez. Doktorunuzun verdiği ilacı ve tedaviyi bırakmayın. Şifayı veren Allah'tır; sonuç için garanti vermiyoruz.</div>
+  <section class="bolum"><h2>Süreç nasıl işler?</h2>
+  <div class="adimlar">
+    <div class="adim"><h4>Başvuru</h4><p>Konuyu seçer, adınızı, anne adınızı ve doğum tarihinizi yazarsınız.</p></div>
+    <div class="adim"><h4>Ödeme</h4><p>Ödeme alınınca başvurunuz ilgili hocaya hemen iletilir.</p></div>
+    <div class="adim"><h4>7 günlük okuma</h4><p>Okumaları hocamız yapar. Siz her gün size bildirilen saatte su koyar, bir saat sonra içersiniz.</p></div>
+    <div class="adim"><h4>Geri bildirim</h4><p>7. ve 15. günde size sorarız: rahatladınız mı? Cevabınız hocaya iletilir.</p></div>
+    <div class="adim"><h4>Takip</h4><p>Şikâyet sürerse hoca durumu yeniden değerlendirir.</p></div>
+  </div></section>`;
+}
+
+/* ---------- BAŞVURU ---------- */
+function basvuru(id){
+  const k=kat(id); if(!k) return git("#/");
+  const yakinMi=id==="yakin";
+  $("#app").innerHTML=`
+  <p><a href="#/">← Konulara dön</a></p>
+  <div class="kart">
+   <h2 style="margin-top:0">${k.ik} ${k.ad}</h2>
+   <p style="color:var(--gri);margin-top:-6px">Başvurunuz <b>${k.hoca}</b>'ya iletilecek. Ücret: <b>${UCRET}</b> <small>(örnek fiyat)</small></p>
+   <form id="f" novalidate>
+    <label>Başvuru kimin için?</label>
+    <div class="radyo"><label><input type="radio" name="kim" value="kendim" ${yakinMi?"":"checked"}> Kendim için</label><label><input type="radio" name="kim" value="yakin" ${yakinMi?"checked":""}> Bir yakınım için</label></div>
+    <div id="yakinAlan" style="display:${yakinMi?"block":"none"}"><label>Yakınlık derecesi</label><input type="text" name="yakinlik" placeholder="Örn: eşim, oğlum, annem"></div>
+    <div class="satir">
+     <div><label>Okunacak kişinin adı soyadı *</label><input type="text" name="ad" required></div>
+     <div><label>Anne adı *</label><input type="text" name="anne" required></div>
+    </div>
+    <div class="satir">
+     <div><label>Doğum tarihi *</label><input type="date" name="dogum" required></div>
+     <div><label>Yaşadığınız ülke *</label><select name="ulke" required><option value="">Seçin</option>${Object.keys(ULKELER).map(u=>`<option>${u}</option>`).join("")}</select></div>
+    </div>
+    <div class="satir">
+     <div><label>Size ulaşacağımız e-posta *</label><input type="email" name="eposta" required></div>
+     <div><label>Şikâyet ne zamandır var?</label><select name="sure"><option>Birkaç hafta</option><option>Birkaç ay</option><option>1-5 yıl</option><option>5 yıldan fazla</option></select></div>
+    </div>
+    <label>Yaşadığınız sıkıntıyı kısaca anlatın *</label>
+    <textarea name="aciklama" required placeholder="Ne zaman başladı, nasıl hissediyorsunuz, daha önce başka yerde okutma yapıldı mı?"></textarea>
+    <label>Son iki haftada kendinize zarar verme ya da hayatınıza son verme düşüncesi oldu mu? *</label>
+    <div class="radyo"><label><input type="radio" name="risk" value="hayir"> Hayır</label><label><input type="radio" name="risk" value="evet"> Evet</label></div>
+    <div id="acilKutu"></div>
+    <label style="margin-top:18px">Onaylar</label>
+    <label class="onay"><input type="checkbox" name="o1"> Bu hizmetin dua ve rukye olduğunu, tıbbi tedavinin yerine geçmediğini, doktorumun verdiği tedaviyi bırakmayacağımı biliyorum. *</label>
+    <label class="onay"><input type="checkbox" name="o2"> Bilgilerimin yalnız okuma için kullanılmasına ve hocaya iletilmesine açık rıza veriyorum (GDPR). *</label>
+    <label class="onay"><input type="checkbox" name="o3"> Sonucumun adım yazılmadan "güven" sayfasında paylaşılmasına izin veriyorum. (İsteğe bağlı)</label>
+    <div id="hata" class="hata"></div>
+    <p><button class="btn altin" type="submit">Ödemeye geç (${UCRET})</button></p>
+   </form>
+  </div>`;
+  const f=$("#f");
+  f.querySelectorAll("[name=kim]").forEach(r=>r.onchange=()=>$("#yakinAlan").style.display=f.kim.value==="yakin"?"block":"none");
+  const acilGoster=()=>{
+    if(f.risk.value!=="evet"){$("#acilKutu").innerHTML="";return}
+    const u=f.ulke.value||"Diğer";
+    $("#acilKutu").innerHTML=`<div class="acil"><b>Lütfen yalnız kalmayın.</b> Bu düşünceler için hemen profesyonel destek alın: <b>${esc(ULKELER[u])}</b>. Acil durumda 112'yi arayın (İngiltere'de 999). Başvurunuzu yine de gönderebilirsiniz; hocamıza öncelikli olarak iletilir. Okuma, doktor desteğinin yerine değil yanında yapılır.</div>`;
+  };
+  f.querySelectorAll("[name=risk]").forEach(r=>r.onchange=acilGoster);
+  f.ulke.onchange=acilGoster;
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const v=n=>(f[n].value||"").trim();
+    const eksik=[];
+    if(!v("ad"))eksik.push("ad soyad");if(!v("anne"))eksik.push("anne adı");if(!v("dogum"))eksik.push("doğum tarihi");
+    if(!v("ulke"))eksik.push("ülke");if(!/^\S+@\S+\.\S+$/.test(v("eposta")))eksik.push("geçerli e-posta");
+    if(!v("aciklama"))eksik.push("sıkıntı açıklaması");if(!f.risk.value)eksik.push("güvenlik sorusu");
+    if(!f.o1.checked||!f.o2.checked)eksik.push("zorunlu onaylar");
+    if(eksik.length){$("#hata").textContent="Eksik: "+eksik.join(", ");return}
+    const d=db();let kod;do{kod=yeniKod()}while(bul(d,kod));
+    const r={kod,kat:k.id,hoca:k.hoca,kim:f.kim.value,yakinlik:v("yakinlik"),ad:v("ad"),anne:v("anne"),dogum:v("dogum"),ulke:v("ulke"),eposta:v("eposta"),sure:f.sure.value,aciklama:v("aciklama"),risk:f.risk.value==="evet",paylas:f.o3.checked,durum:"odeme",tur:1,sonuclar:[],olaylar:[],hocaNotu:""};
+    olay(r,"Başvuru oluşturuldu");
+    d.istekler.unshift(r);kaydet(d);git("#/odeme/"+kod);
+  };
+}
+
+/* ---------- ÖDEME (SAHTE) ---------- */
+function odeme(kod){
+  const d=db(),r=bul(d,kod); if(!r) return git("#/");
+  if(r.durum!=="odeme") return git("#/takip/"+kod);
+  $("#app").innerHTML=`
+  <div class="kart" style="max-width:560px;margin:auto">
+   <h2 style="margin-top:0">Ödeme</h2>
+   <div class="ozet">${kat(r.kat).ik} ${esc(kat(r.kat).ad)}<br>Okunacak kişi: <b>${esc(r.ad)}</b><br>Tutar: <b>${UCRET}</b></div>
+   <div class="uyari">Deneme sürümü: gerçek ödeme alınmaz. Gerçek sitede burada kart / SEPA ödeme ekranı olacak.</div>
+   <button class="btn altin" id="ode">Ödemeyi tamamla (deneme)</button>
+  </div>`;
+  $("#ode").onclick=()=>{
+    const d=db(),r=bul(d,kod);
+    r.durum="yeni";olay(r,"Ödeme alındı, başvuru "+r.hoca+"'ya iletildi");
+    bildir(d,"hoca:"+r.hoca,`${r.risk?"⚠️ ÖNCELİKLİ — risk sorusuna EVET\n":""}🆕 Yeni başvuru ${r.kod}\nKonu: ${kat(r.kat).ad}\nKişi: ${r.ad} (anne adı ${r.anne}), ${r.dogum}\nÜlke: ${r.ulke} · Süre: ${r.sure}\n“${r.aciklama.slice(0,160)}”`);
+    bildir(d,"danisan:"+r.kod,`Başvurunuz alındı. Takip kodunuz: ${r.kod}. Hocamız en geç 24 saat içinde başlayacak.`);
+    kaydet(d);git("#/takip/"+kod);
+  };
+}
+
+/* ---------- DANIŞAN TAKİP ---------- */
+function takip(kod){
+  if(!kod){
+    $("#app").innerHTML=`<div class="kart" style="max-width:520px;margin:auto"><h2 style="margin-top:0">Başvuru takibi</h2>
+    <label>Takip kodunuz</label><input type="text" id="kodGir" placeholder="BLY-1234"><p><button class="btn" id="bak">Göster</button></p><div id="hata" class="hata"></div></div>`;
+    $("#bak").onclick=()=>{const c=$("#kodGir").value.trim().toUpperCase();if(bul(db(),c))git("#/takip/"+c);else $("#hata").textContent="Bu kodla başvuru bulunamadı."};
+    return;
+  }
+  const d=db(),r=bul(d,kod); if(!r) return git("#/takip");
+  if(r.durum==="odeme") return git("#/odeme/"+kod);
+  let aksiyon="";
+  if(r.durum==="yeni") aksiyon=`<p>Başvurunuz <b>${esc(r.hoca)}</b>'ya ulaştı. Okuma başlayınca size bildirim gelecek.</p>`;
+  if(r.durum==="incelendi") aksiyon=`<p>Okumanız sürüyor (${r.tur}. okuma).</p>${suTalimati()}`;
+  if(r.durum==="okundu") aksiyon=`
+    ${r.hocaNotu?`<div class="ozet"><b>Hocanın notu:</b> ${esc(r.hocaNotu)}</div>`:""}
+    <h3>Şu an nasılsınız?</h3><p style="color:var(--gri)">Cevabınız doğrudan hocaya iletilir. Gerçek sitede bu soru 7. ve 15. günde e-posta ile sorulur.</p>
+    <textarea id="gbNot" placeholder="İsterseniz kısaca yazın (isteğe bağlı)"></textarea>
+    <p style="display:flex;gap:10px;flex-wrap:wrap">
+     <button class="btn yesil" onclick="geriBildirim('${r.kod}','rahat')">Rahatladım</button>
+     <button class="btn altin" onclick="geriBildirim('${r.kod}','kismen')">Kısmen rahatladım</button>
+     <button class="btn kirmizi" onclick="geriBildirim('${r.kod}','devam')">Şikâyetim devam ediyor</button>
+    </p>`;
+  if(r.durum==="kapandi") aksiyon=`<p>Allah şifanızı daim etsin. Geri bildiriminiz için teşekkür ederiz. Yakınlarınız için de <a href="#/">başvuru yapabilirsiniz</a>.</p>`;
+  if(r.durum==="devam") aksiyon=`<p>Geri bildiriminiz hocaya iletildi. Hocamız durumu değerlendirip size dönecek.</p>`;
+  const bild=d.bildirimler.filter(b=>b.kime==="danisan:"+r.kod);
+  $("#app").innerHTML=`
+  <div class="iki">
+   <div class="kart">
+    <h2 style="margin-top:0">${r.kod} <span class="etiket ${r.durum}">${DURUM[r.durum]}</span></h2>
+    <p style="color:var(--gri);margin-top:-6px">${kat(r.kat).ik} ${esc(kat(r.kat).ad)} · ${esc(r.hoca)}</p>
+    ${aksiyon}
+    <h3>Süreç</h3><div class="zaman">${r.olaylar.map(o=>`<div>${esc(o.m)}<small>${o.t}</small></div>`).join("")}</div>
+   </div>
+   <div><h3 style="margin-top:0">Size gelen bildirimler</h3><div class="tg">${bild.length?bild.map(b=>`<div class="m">${esc(b.metin)}<small>${b.t}</small></div>`).join(""):'<span class="bos">Henüz bildirim yok.</span>'}</div>
+   <p style="font-size:13px;color:var(--gri)">Gerçek sitede bunlar e-posta / WhatsApp ile gelir.</p></div>
+  </div>`;
+}
+function suTalimati(){return `<div class="uyari"><b>Su programı (7 gün):</b> Her gün size bildirilen saatte iki çay bardağına su koyun, bir saat sonra için. Bu bir saat içinde tuvalete gitmeyin, duş almayın, sigara içmeyin, kötü söz söylemeyin, avret yerleriniz kapalı olsun. Okumaları hocamız yapar, sizin bir şey okumanız gerekmez. Süreç boyunca başka yerde okutma yaptırmayın.</div>`}
+function geriBildirim(kod,s){
+  const d=db(),r=bul(d,kod),not=($("#gbNot")?.value||"").trim();
+  r.sonuclar.push({tur:r.tur,s,not,t:simdi()});
+  r.durum=s==="devam"?"devam":"kapandi";
+  olay(r,"Danışan geri bildirimi: "+SONUC[s]+(not?" — "+not:""));
+  bildir(d,"hoca:"+r.hoca,`${s==="rahat"?"✅":s==="kismen"?"🟡":"🔴"} Geri bildirim ${r.kod}\n${r.ad}: ${SONUC[s]}${not?"\n“"+not+"”":""}`);
+  kaydet(d);takip(kod);
+}
+
+/* ---------- HOCA PANELİ ---------- */
+function panel(sec){
+  const d=db();
+  const hoca=localStorage.getItem(K+"_hoca")||HOCALAR[0];
+  const liste=d.istekler.filter(r=>r.hoca===hoca&&r.durum!=="odeme");
+  const r=sec?bul(d,sec):null;
+  const bild=d.bildirimler.filter(b=>b.kime==="hoca:"+hoca);
+  let detay='<p class="bos">Soldan bir başvuru seçin.</p>';
+  if(r&&r.hoca===hoca){
+    let btn="";
+    if(r.durum==="yeni") btn=`<button class="btn" onclick="hocaIslem('${r.kod}','basla')">Okumaya başla</button>`;
+    if(r.durum==="incelendi") btn=`<label>Danışana not (isteğe bağlı)</label><textarea id="hNot" placeholder="Örn: Okumanız tamamlandı, 15 gün sonra durumunuzu bildirin."></textarea><p><button class="btn yesil" onclick="hocaIslem('${r.kod}','bitir')">Okuma tamamlandı, danışana bildir</button></p>`;
+    if(r.durum==="devam") btn=`<button class="btn altin" onclick="hocaIslem('${r.kod}','tekrar')">İkinci okumayı başlat</button> <button class="btn ince" onclick="hocaIslem('${r.kod}','kapat')">Dosyayı kapat</button>`;
+    detay=`<h3 style="margin-top:0">${r.kod} <span class="etiket ${r.durum}">${DURUM[r.durum]}</span> ${r.risk?'<span class="etiket oncelik">ÖNCELİKLİ</span>':""}</h3>
+    ${r.risk?'<div class="acil">Danışan kendine zarar verme sorusuna <b>evet</b> dedi. Kendisine acil yardım hattı gösterildi. Profesyonel destek alması hatırlatılmalı.</div>':""}
+    <table>
+     <tr><th>Konu</th><td>${kat(r.kat).ik} ${esc(kat(r.kat).ad)}</td></tr>
+     <tr><th>Kişi</th><td>${esc(r.ad)} · anne adı ${esc(r.anne)} · ${esc(r.dogum)}${r.kim==="yakin"?` <br><small>Başvuran yakını: ${esc(r.yakinlik||"belirtilmedi")}</small>`:""}</td></tr>
+     <tr><th>Ülke</th><td>${esc(r.ulke)} · ${esc(r.eposta)}</td></tr>
+     <tr><th>Süre</th><td>${esc(r.sure)}</td></tr>
+     <tr><th>Anlatım</th><td>${esc(r.aciklama)}</td></tr>
+     <tr><th>Paylaşım izni</th><td>${r.paylas?"Var (isimsiz)":"Yok"}</td></tr>
+     <tr><th>Sonuçlar</th><td>${r.sonuclar.length?r.sonuclar.map(s=>`${s.tur}. okuma: <b>${SONUC[s.s]}</b>${s.not?" — "+esc(s.not):""}`).join("<br>"):"—"}</td></tr>
+    </table><p>${btn}</p>
+    <h4>Süreç</h4><div class="zaman">${r.olaylar.map(o=>`<div>${esc(o.m)}<small>${o.t}</small></div>`).join("")}</div>`;
+  }
+  const say=s=>d.istekler.filter(x=>x.hoca===hoca&&x.durum===s).length;
+  $("#app").innerHTML=`
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+   <h2 style="margin:0">Hoca Paneli</h2>
+   <select id="hocaSec" style="width:auto">${HOCALAR.map(h=>`<option ${h===hoca?"selected":""}>${h}</option>`).join("")}</select>
+   <span style="flex:1"></span>
+   <button class="btn ince kucuk" id="ornek">Örnek başvuru ekle</button>
+   <button class="btn ince kucuk" id="sifirla">Deneme verisini sil</button>
+  </div>
+  <div class="rakam" style="margin-bottom:16px">
+   <div><b>${say("yeni")}</b><span>Yeni</span></div><div><b>${say("incelendi")}</b><span>Okuma sürüyor</span></div>
+   <div><b>${say("okundu")}</b><span>Geri bildirim bekleniyor</span></div><div><b>${say("devam")}</b><span>Şikâyet sürüyor</span></div><div><b>${say("kapandi")}</b><span>Sonuç alındı</span></div>
+  </div>
+  <div class="iki">
+   <div>
+    <div class="kart" style="padding:10px 14px">${liste.length?`<table><tr><th>Kod</th><th>Konu</th><th>Kişi</th><th>Durum</th></tr>${liste.map(x=>`<tr class="${x.kod===sec?"sec":""}" onclick="git('#/panel/${x.kod}')"><td>${x.kod}</td><td>${kat(x.kat).ik} ${esc(kat(x.kat).ad)}</td><td>${esc(x.ad)}</td><td><span class="etiket ${x.durum}">${DURUM[x.durum]}</span>${x.risk?' <span class="etiket oncelik">!</span>':""}</td></tr>`).join("")}</table>`:'<p class="bos">Bu hocaya gelmiş başvuru yok.</p>'}</div>
+    <div class="kart">${detay}</div>
+   </div>
+   <div><h3 style="margin-top:0">📱 ${hoca} — Telegram bildirimleri</h3><div class="tg">${bild.length?bild.map(b=>`<div class="m">${esc(b.metin)}<small>${b.t}</small></div>`).join(""):'<span class="bos">Henüz bildirim yok.</span>'}</div>
+   <p style="font-size:13px;color:var(--gri)">Gerçek sitede bu mesajlar hocanın telefonuna Telegram botu ile gelir.</p></div>
+  </div>`;
+  $("#hocaSec").onchange=e=>{localStorage.setItem(K+"_hoca",e.target.value);git("#/panel")};
+  $("#sifirla").onclick=()=>{if(confirm("Bu tarayıcıdaki tüm deneme verisi silinsin mi?")){localStorage.removeItem(K);git("#/panel");ciz()}};
+  $("#ornek").onclick=()=>{
+    const d=db(),k=KATEGORILER.filter(x=>x.hoca===hoca)[Math.floor(Math.random()*4)];
+    let kod;do{kod=yeniKod()}while(bul(d,kod));
+    const r={kod,kat:k.id,hoca,kim:"kendim",yakinlik:"",ad:"Örnek Danışan",anne:"Ayşe",dogum:"1988-04-12",ulke:"Almanya",eposta:"ornek@ornek.de",sure:"Birkaç ay",aciklama:"Deneme amaçlı örnek başvuru.",risk:false,paylas:false,durum:"yeni",tur:1,sonuclar:[],olaylar:[],hocaNotu:""};
+    olay(r,"Başvuru oluşturuldu");olay(r,"Ödeme alındı, başvuru "+hoca+"'ya iletildi");
+    bildir(d,"hoca:"+hoca,`🆕 Yeni başvuru ${kod}\nKonu: ${k.ad}\nKişi: ${r.ad} (anne adı ${r.anne}), ${r.dogum}\nÜlke: ${r.ulke}`);
+    d.istekler.unshift(r);kaydet(d);git("#/panel/"+kod);
+  };
+}
+function hocaIslem(kod,is){
+  const d=db(),r=bul(d,kod);
+  if(is==="basla"){r.durum="incelendi";olay(r,r.tur+". okuma başladı");bildir(d,"danisan:"+kod,`${r.hoca} okumanıza başladı. 7 gün boyunca su programına uyun:\nHer gün iki çay bardağı su koyun, bir saat sonra için.`)}
+  if(is==="bitir"){r.hocaNotu=($("#hNot")?.value||"").trim();r.durum="okundu";olay(r,r.tur+". okuma tamamlandı");bildir(d,"danisan:"+kod,`Okumanız tamamlandı. Allah şifanızı daim etsin.${r.hocaNotu?"\nHocanın notu: "+r.hocaNotu:""}\nNasıl olduğunuzu bildirmek için: takip sayfanız (${kod}).`)}
+  if(is==="tekrar"){r.tur++;r.durum="incelendi";olay(r,r.tur+". okuma başladı");bildir(d,"danisan:"+kod,`${r.hoca} durumunuzu değerlendirdi ve ${r.tur}. okumayı başlattı.`)}
+  if(is==="kapat"){r.durum="kapandi";olay(r,"Dosya hoca tarafından kapatıldı")}
+  kaydet(d);panel(kod);
+}
+
+/* ---------- GÜVEN SAYFASI ---------- */
+function guven(){
+  $("#app").innerHTML=`
+  <section class="hero"><h1>Neden bize güvenebilirsiniz?</h1>
+   <p>Kim olduğumuzu, nasıl çalıştığımızı ve neyi vaat etmediğimizi açıkça yazıyoruz.</p></section>
+
+  <h2>İlkelerimiz</h2>
+  <div class="ilke">
+   <div><h4>Garanti vermiyoruz</h4><p>"Biz kesin çözeriz demiyoruz." Şifayı veren Allah'tır; biz yalnız vesile olmaya çalışırız. "Kesin çözerim" diyene itibar etmeyin.</p></div>
+   <div><h4>Ehl-i sünnet çizgisi</h4><p>Okumalarımız Kur'ân ve dua iledir. Usulde ehl-i sünnetin dışına çıkmayız.</p></div>
+   <div><h4>Hüddam / hadim satmıyoruz</h4><p>"Bende hüddam var, kesin çözerim" diyenlere itibar etmeyin. Hadim davetlerinin çoğu şeytanidir; görüntü aldatır.</p></div>
+   <div><h4>Doktorunuzu bırakmayın</h4><p>Manevi destek tıbbi tedavinin yanındadır, yerine geçmez. İlacınızı ve doktor kontrolünüzü sürdürün.</p></div>
+   <div><h4>Ücretin dayanağı</h4><p>Sahâbeden biri Fâtiha okuyup şifaya vesile olduğunda karşılığını almış, Resûlullah ﷺ "Bana da pay ayırın" buyurmuştur (Buhârî, İcâre 16).</p></div>
+   <div><h4>Bilgileriniz gizli</h4><p>Adınız, anne adınız ve şikâyetiniz yalnız sizi okuyan hocaya gider. İzniniz olmadan hiçbir yerde paylaşılmaz.</p></div>
+  </div>
+
+  <section class="bolum"><h2>Danışanlarımızdan gelen geri dönüşler</h2>
+  <div class="rakam">
+   <div><b>113</b><span>yazılı geri dönüş<br>(Eylül 2025 – Kasım 2026)</span></div>
+   <div><b>97</b><span>"rahatladım" diyen</span></div>
+   <div><b>12</b><span>"kısmen rahatladım" diyen</span></div>
+   <div><b>15 gün</b><span>rahatlamanın en sık bildirildiği süre</span></div>
+   <div><b>≈25</b><span>yakınını getiren ya da bizi tavsiye eden</span></div>
+  </div>
+  <div class="uyari">Bu sayılar, danışanlarımızın bize kendiliğinden yazdığı ve sakladığımız mesajlardan sayılmıştır. Bize hiç dönmeyenleri kapsamaz, bu yüzden bir "başarı oranı" değildir. Bu sitedeki her başvurunun sonucu artık kayıt altına alınacak.</div>
+  <h3>En sık duyduğumuz sözler</h3>
+  <div class="izgara">
+   <div class="soz">"Evde huzur var."<small>Aile ve evlilik huzuru</small></div>
+   <div class="soz">"Çocuklar artık uyuyor."<small>Çocuklarda korku</small></div>
+   <div class="soz">"Eşimle muhabbetimiz arttı."<small>Aile ve evlilik huzuru</small></div>
+   <div class="soz">"Göğsümdeki sıkışma geçti."<small>İç sıkıntısı ve daralma</small></div>
+   <div class="soz">"Namaza yeniden başladım."<small>İbadetten soğuma</small></div>
+   <div class="soz">"Evlendim, bir de çocuğumuz oldu."<small>Kısmet</small></div>
+  </div>
+  <h3 style="margin-top:28px">Mesajların aslı</h3>
+  <p style="color:var(--gri);margin-top:-6px">Danışanlarımızın bize WhatsApp'tan yazdıkları. Adları, numaraları ve fotoğrafları kapatılmıştır. Büyütmek için tıklayın.</p>
+  <div class="filtre" id="filtre"></div>
+  <div class="galeri" id="galeri"></div>
+  </section>
+
+  <section class="bolum"><h2>Hocalarımızı dinleyin</h2>
+  <div class="izgara">
+   ${[["2CtrDRC5Hgs","Hadim davetleri ve hakikatleri"],["WenID8Y-N4Y","\"7 Cin Padişahı\" iddiası ve \"garanti yoktur\" dersi"],["O3bts-2MgUI","Ümmü Sübyan ve sıbıka nedir?"]].map(v=>`<a class="video" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt=""><div>${v[1]}</div></a>`).join("")}
+  </div></section>
+
+  <section class="bolum"><h2>Sık sorulan sorular</h2>
+   <details><summary>Uzaktan okuma nasıl olur?</summary><p>Okumayı hocamız sizin adınız ve anne adınızla yapar. Sizden yalnız her gün belirtilen saatte su koyup bir saat sonra içmeniz istenir.</p></details>
+   <details><summary>Süreç ne kadar sürer?</summary><p>Okuma 7 gündür. Danışanlarımız rahatlamayı en sık 15 gün içinde bildiriyor. 7. ve 15. günde size nasıl olduğunuzu soruyoruz.</p></details>
+   <details><summary>Kesin iyileşecek miyim?</summary><p>Garanti vermiyoruz. Şifa Allah'tandır. Size söz verebileceğimiz tek şey dürüst davranmak ve süreci takip etmektir.</p></details>
+   <details><summary>Okumadan sonra hiç sıkıntı yaşamayacak mıyım?</summary><p>Dünya hayatı imtihandır; okuma imtihanı bitirmez. Hedef, ruhani etki ve baskıların kalkmasıdır.</p></details>
+   <details><summary>Okumadan sonra bir şey hissedebilir miyim?</summary><p>Bazı danışanlar ilk günlerde kısa süreli uyku hali, bulantı ya da tutulma bildirmiştir; bunlar genelde geçicidir. Şikâyet ağırsa ya da sürüyorsa doktora başvurun ve bize de yazın.</p></details>
+   <details><summary>Neden başka yerde okutmamamı istiyorsunuz?</summary><p>Aynı anda farklı yerlerde yapılan işlemler süreci karıştırır; sonucun neye bağlı olduğu da anlaşılmaz.</p></details>
+   <details><summary>Bir yakınım için başvurabilir miyim?</summary><p>Evet. "Yakınım için okuma" kutusunu seçin ya da formda "bir yakınım için" deyin.</p></details>
+   <details><summary>Bilgilerimi kim görüyor?</summary><p>Yalnız sizi okuyan hoca. Bilgileriniz okuma bittikten sonra sizin isteğinizle silinebilir.</p></details>
+  </section>`;
+  galeriCiz("Tümü");
+}
+function galeriCiz(sec){
+  const konular=["Tümü",...new Set(GERI_DONUS.map(x=>x.konu))];
+  $("#filtre").innerHTML=konular.map(k=>`<button class="${k===sec?"aktif":""}" onclick="galeriCiz('${k}')">${k}</button>`).join("");
+  $("#galeri").innerHTML=GERI_DONUS.filter(x=>sec==="Tümü"||x.konu===sec).map(x=>`<div class="gd" onclick="buyut('${x.img}')"><img src="${x.img}" loading="lazy" alt="Danışan mesajı"><div><span>${x.konu}</span>“${esc(x.soz)}”</div></div>`).join("");
+}
+function buyut(src){const l=$("#lb");l.querySelector("img").src=src;l.style.display="flex"}
+</script>
+</body>
+</html>
